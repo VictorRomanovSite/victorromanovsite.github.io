@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>MDC-400. 3D model</title>
+<style>
+html,body{margin:0;height:100%;font-family:Arial,sans-serif;background:#f1faee;color:#1a2332}
+#wrap{display:flex;height:100%}#side{width:300px;padding:14px 16px;box-sizing:border-box;overflow:auto;background:#1a2332;color:#e8eef0;font-size:13px}
+#view{flex:1;position:relative}h1{font-size:16px;margin:0 0 4px}h2{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7fd1c7;margin:16px 0 6px}
+button{background:#24324a;color:#e8eef0;border:1px solid #2d8b8b;border-radius:4px;padding:6px 8px;margin:2px;cursor:pointer;font-size:12px}button.on,button:hover{background:#2d8b8b}
+label{display:block;margin:3px 0;cursor:pointer}input[type=range]{width:100%}#note{font-size:13px;line-height:1.5;color:#e3f1ef}
+#info{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(26,35,50,.94);color:#fff;padding:10px 14px;border-radius:6px;font-size:15px;line-height:1.4;z-index:5}
+.hint{font-size:12px;color:#b9c9d9;line-height:1.45}
+:root{--k:1.25}.lr{position:absolute;top:0;left:0;pointer-events:none}
+.lbl{font-family:Arial,sans-serif;white-space:nowrap;pointer-events:none;font-size:calc(12px*var(--k));line-height:1.2}
+.dim{background:#fff;color:#1a2332;border:2px solid #1a2332;font-weight:bold;font-size:calc(14px*var(--k));padding:1px 6px;border-radius:3px}
+.eq{background:rgba(26,35,50,.92);color:#fff;font-weight:bold;padding:1px 5px;border-radius:3px}.eq.c{background:#1f6f6f}
+.note{background:#a93226;color:#fff;font-weight:bold;padding:3px 8px;border-radius:3px;font-size:calc(13px*var(--k))}
+.mod{background:rgba(255,255,255,.96);color:#1a2332;border:1px solid #1a2332;font-weight:bold;padding:2px 6px;border-radius:3px}
+.cust{background:#d35400;color:#fff;font-weight:bold;padding:2px 6px;border-radius:3px;border:1px dashed #fff}
+.dim.cu{border-color:#d35400;color:#a04000}
+.lg{display:flex;align-items:center;margin:4px 0}.sw{width:22px;height:14px;margin-right:8px;border-radius:2px;flex:none}
+.meas{background:#a93226;color:#fff;font-weight:bold;padding:2px 6px;border-radius:3px;font-size:calc(14px*var(--k))}
+</style></head><body><div id="wrap"><div id="side">
+<h1>MDC-400. 3D model</h1><div class="hint">Five modules 12 720 × 2 500 × 3 000 mm, assembled MDC 12 720 × 12 500 mm. European version.</div>
+<h2>Stage</h2><div><button data-stage="factory">Factory</button><button data-stage="road">Road</button><button data-stage="rail">Rail</button><button data-stage="convoy">Convoy</button><button data-stage="crane">Crane lift</button><button data-stage="site">On site</button></div>
+<div style="margin-top:6px">Module for transport and lifting: <select id="msel"><option value="1">M1</option><option value="2">M2</option><option value="3" selected>M3</option><option value="4">M4</option><option value="5">M5</option></select></div>
+<div id="note" style="margin-top:6px"></div>
+<h2>Legend</h2><div class="lg"><span class="sw" style="background:#3e4a5c"></span>MDC design (supply)</div><div class="lg"><span class="sw" style="background:rgba(230,126,34,.45);border:2px dashed #d35400"></span>Provided by the Customer</div><div class="hint">“Nominal”: the location or size is not set by the design.</div><button id="cbtn" class="on">Customer’s zone: shown</button>
+<h2>View</h2><div><button data-view="iso">Isometric</button><button data-view="rear">From the other side</button><button data-view="front">Along the row</button><button data-view="side">From the end</button><button data-view="end">From the other end</button><button data-view="top">Top</button><button data-view="inside">Inside, cold aisle</button></div>
+<h2>Layers</h2><div id="layers"></div>
+<h2>Sections</h2><label>Along the length <input id="cx" type="range" min="0" max="100" value="100"></label><label>Along the height <input id="cy" type="range" min="0" max="100" value="100"></label><label>Along the width <input id="cz" type="range" min="0" max="100" value="100"></label>
+<h2>Tools</h2><button id="mbtn">Measure distance</button><div style="margin-top:6px">Label size: <button id="km">A−</button><button id="kp">A+</button></div>
+<h2>Control</h2><div class="hint">Left mouse button: rotate. Wheel: zoom. Right button: pan. Click on an element: what it is. Equipment numbers appear when zooming in. Labels do not overlap: when crowded they shift, less important ones are hidden. Dimensions in mm. Module height chain (visible from the end), from bottom to top: module floor 181 (from the bottom of the lower fitting to the floor deck), raised floor 200 (from the deck to the panel top), room height 2 400 (from the panel top to the ceiling, ToR cl.8.4), roof 214.6 (from the ceiling to the top of the upper fitting), margin 4.4; total 3 000. Model dimensions per the design; transport and crane nominal.</div>
+</div><div id="view"><div id="info">Click on an element to see what it is.</div></div></div>
+<script>window.SCENE=__SCENE__;</script><script>__BUNDLE__</script></body></html>

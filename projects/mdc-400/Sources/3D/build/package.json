@@ -1,0 +1,10 @@
+{
+  "name": "mdc-400-3d",
+  "private": true,
+  "description": "Build tools for the MDC-400 3D viewer and the GLB export",
+  "type": "module",
+  "dependencies": {
+    "three": "0.187.0",
+    "esbuild": "0.28.2"
+  }
+}
