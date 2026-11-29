@@ -26,6 +26,7 @@
 ## Articles
 
 - [TenderSRB case study](https://victorromanovsite.github.io/articles/tendersrb-case.html): what the client gets, the architecture with data flows, five key decisions and the delivery model.
+- [Modular data centre 400 kW case study](https://victorromanovsite.github.io/articles/mdc-400-case.html): conceptual design in five transportable modules, two vendor versions, full design package with drawings, calculations and a 3D model.
 - [Two City Power Feeds, One Source](https://victorromanovsite.github.io/articles/two-feeds-one-source.html): two city feeds came from one substation, and a generator became the real second source.
 - [Your Own Car for the Price of a Bus Ticket](https://victorromanovsite.github.io/articles/your-own-car.html): why adults go back to learning, and how AI lets you build your own course.
 - [Spoiled for Choice. The Choice Was One.](https://victorromanovsite.github.io/articles/spoiled-for-choice.html): how dark fiber reach and weighted criteria chose one data center for a metrocluster.
