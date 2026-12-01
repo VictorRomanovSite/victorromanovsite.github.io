@@ -1,0 +1,34 @@
+{
+ "guest": {
+  "src/domain/tender_terms_rules.py": "c2249ce66e85be76bc85cc453030acfd27bc0141133d40b0ad58c3560b5708d8",
+  "src/domain/text_norm.py": "1eec7c42a8c06567a2757a1268be54f433ca5ad914276b1067eceb0c34efe994",
+  "tender_terms_cli.py": "6ecbd69f8d5d11b3869956f5046fc1762da90b6046ac2748b1960b2dea7a8022"
+ },
+ "note": "sha256 of the guest code and of every vendored file served by this page",
+ "vendor": {
+  "alpine/alpine.erofs": "9d6c94d4bede21d514c1648d82a148b9033445de5e9cf2016ac1ba272b8ce961",
+  "apk/libbz2-1.0.8-r6.apk": "28cb76bb6d11d2a55c3061b5fcb2ab84996412a248b2c9fe52bb710d0a2a84e7",
+  "apk/libexpat-2.11.0-r0.apk": "cf19455af9c5c9dcd3915294d299f743553855519431bba38577b8c4a23c4373",
+  "apk/libffi-3.8.2-r0.apk": "231d78957b26072bee17deab6cfc26c6ad3336ab52435f479ad63a2af1e6d1d4",
+  "apk/libgcc-15.2.0-r5.apk": "369aaa6e9d099a737bad6dd3e6c2fe7bb1547ca26d22b94ee0411228f709b403",
+  "apk/libncursesw-6.6_p20260516-r0.apk": "51a7aa4b3ec40b144d0801c0544e0a9f62e2a41d04b6067bb5e95786040741c6",
+  "apk/libpanelw-6.6_p20260516-r0.apk": "a6912c654c821db4f8a801321709205bd482b0e515b862f2d02045e21b73d97d",
+  "apk/libstdc++-15.2.0-r5.apk": "2302e766d4e4926038ec166ecb85837ee884576115236ddb565e3a5fca4a11d7",
+  "apk/mpdecimal-4.0.1-r0.apk": "358959600f99f58deee30ca9089c7f6f0f1bd73cc0021e321a7dbf6f735935c6",
+  "apk/ncurses-terminfo-base-6.6_p20260516-r0.apk": "e0c546b9461bdce206a90bc720cb69aa4628b5a5b8d908c3e5084e00f28f6a9d",
+  "apk/pyc-3.14.10-r2.apk": "5c47c16789e3616d20dccca602780c8a46040cb1e8baa9482360022576460f0d",
+  "apk/python3-3.14.10-r2.apk": "5b3b31cb75a51d0b4956d128f3d737be654740590c0262c4fbd6aae2dfb2afb4",
+  "apk/python3-pyc-3.14.10-r2.apk": "80fcdbdacd8e4698481dddb0aa8f94b4bb11be489a0f7f9764cab5c31f0b9015",
+  "apk/python3-pycache-pyc0-3.14.10-r2.apk": "6c9c1ec8d5be14c19e333a33a09839fc397a814822868661e886eaa5d94398de",
+  "apk/readline-8.3.3-r1.apk": "9f0ae0923c02b0d6aba62e9173542b65396ba3f0efefcbf087ea32f1120e7b34",
+  "apk/sqlite-libs-3.53.4-r0.apk": "b39d8d73c1208838a436f2d481ba605b52a095f8d6ff781556eafc81cd1a13e9",
+  "apk/xz-libs-5.8.4-r0.apk": "9be375832e747afe14f98e400e8b55d8f6fde25e41663090c81600628daab093",
+  "apk/zstd-libs-1.6.0-r1.apk": "923a9b5fffbc8272ce65b67fa7f768a9e3ea55c395b36030dc11635f29645eae",
+  "unkernel/LICENSE": "231f7edcc7352d7734a96eef0b8030f77982678c516876fcb81e25b32d68564c",
+  "unkernel/LICENSE-MIT": "e2aa219a64c76b5bd06d177c4229a95edfff44a0276af9eb4b4b8e20c613e05e",
+  "unkernel/THIRD-PARTY.md": "3aaf44e8680f98a5c37918f47397b3b68a5ba426b5ccce21a059b04f7cc1dab4",
+  "unkernel/_chunks/core.mjs": "09bb0ae3503da2f85ccd1df7ea1a29ef27552cbaf4ea5762e4fcdbfd3a8dae3a",
+  "unkernel/unkernel.wasm": "820bc1d4e6d38f09b4e258de42278f5e02d3bb4ab694961163f8dffc9e4e9f12",
+  "unkernel/web.mjs": "83c973c3ffc832065825935c7c9f9fcae101f9d2449f412831d655d45fde9374"
+ }
+}

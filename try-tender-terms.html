@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tender terms in your browser: a Linux VM runs the TenderSRB rules | Victor Romanov</title>
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<meta name="description" content="Paste a Serbian tender text and the TenderSRB rules that extract delivery term, advance, payment term, guarantees, criterion and lots run offline in a Linux virtual machine inside your browser tab.">
+<meta property="og:title" content="Tender terms in your browser">
+<meta property="og:description" content="The production rules of TenderSRB, run by Python in a Linux VM in your tab. Each value comes with its quote from the text.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://victorromanovsite.github.io/try-tender-terms.html">
+<meta property="og:image" content="https://victorromanovsite.github.io/og-image.png?v=4">
+<link rel="stylesheet" href="assets/try-terms.css">
+</head>
+<body>
+<nav class="anav"><div class="wrap aw"><a class="abrand" href="./"><b>Victor Romanov</b><span>Presales Solutions Architect</span></a><div class="amenu"><a href="./#work">Case studies</a><a href="./#career">Career</a><a href="./#expertise">Expertise</a><a href="./#articles">Articles</a><a href="./#contact">Contact</a></div><div class="aacts"><a class="abtn li" href="https://www.linkedin.com/in/romanovvictor" target="_blank" rel="noopener">LinkedIn</a><a class="abtn pr" href="Victor_Romanov_CV.pdf?v=10">Download CV</a></div></div></nav>
+<header><div class="wrap">
+  <div class="eyebrow">Live demo</div>
+  <h1>Tender terms in your browser</h1>
+  <p class="meta">The rules that read the terms of a tender in <a href="https://nab.rs">TenderSRB</a> are plain Python. Here they run in a Linux virtual machine inside this tab. Your text does not leave the page.</p>
+</div></header>
+<main class="wrap">
+<section aria-labelledby="in-h">
+<h2 id="in-h">1. Paste a tender text</h2>
+<p class="note">Serbian, Latin or Cyrillic. The three examples are invented: no real buyer, no real person.</p>
+<div class="chips" role="group" aria-label="Examples">
+<button type="button" class="chip" data-example="ex-1">1. Latin script: supplies, three lots</button>
+<button type="button" class="chip" data-example="ex-2">2. Cyrillic script: works, advance payment</button>
+<button type="button" class="chip" data-example="ex-3">3. Latin script: equipment, bid guarantee in dinars</button>
+</div>
+<label for="tt-input" class="lbl">Tender text</label>
+<textarea id="tt-input" rows="9" spellcheck="false" placeholder="Paste the text of a tender document here, or pick an example above."></textarea>
+<p class="row"><button type="button" id="tt-run" class="abtn pr big">Analyze</button> <span id="tt-status" role="status" aria-live="polite"></span></p>
+<progress id="tt-bar" max="100" value="0" hidden aria-label="Loading"></progress>
+<p id="tt-nosupport" class="warn" hidden><strong>This browser cannot run the virtual machine.</strong> <span id="tt-why"></span> Below is the result for example 1, computed by the same program.</p>
+<p class="note">The first Analyze downloads about 33 MB (the Linux kernel, a small Alpine image and Python) and boots the VM. The next ones take a moment. Needs Chrome 137+, Firefox 153+ or Safari 27+.</p>
+</section>
+<section id="tt-out" aria-labelledby="out-h" hidden>
+<h2 id="out-h">2. What the rules found</h2>
+<p class="note">Each value comes with a quote: an exact piece of your text. Click a row to see it in the text.</p>
+<div class="tablewrap"><table id="tt-table"><thead><tr><th scope="col">Field</th><th scope="col">Value</th><th scope="col">Quote</th></tr></thead><tbody></tbody></table></div>
+<p id="tt-none" class="note" hidden>No term matched. The rules look for fixed phrases of the Serbian public procurement law, and they never guess.</p>
+<h3>The text, with quotes marked</h3>
+<pre id="tt-text" tabindex="0" aria-label="Tender text with the found quotes marked"></pre>
+</section>
+<section aria-labelledby="how-h">
+<h2 id="how-h">What is running</h2>
+<ul class="pts">
+<li>Two files copied byte for byte from the production code: <code>src/domain/tender_terms_rules.py</code> and <code>src/domain/text_norm.py</code>. Their sha256 is in <a href="assets/terms-manifest.json">terms-manifest.json</a>.</li>
+<li>A thin command line wrapper reads the text from stdin and prints JSON: <code>python3 -m tender_terms_cli</code>.</li>
+<li>The VM is <a href="https://github.com/pithings/unkernel">unkernel</a> (Linux compiled to WebAssembly, MIT). Nothing is fetched from another site, and nothing loads until you press Analyze.</li>
+<li>No database, no network, no AI model: regular expressions over text folded to Latin letters, so Cyrillic and Latin are read by the same rules.</li>
+</ul>
+<p class="note"><a href="articles/tendersrb-case.html">Back to the TenderSRB case study</a></p>
+</section>
+</main>
+<footer><div class="wrap"><a href="./">Victor Romanov</a> &middot; <a href="https://www.linkedin.com/in/romanovvictor">LinkedIn</a> &middot; <a href="mailto:victor.romanov.inbox@gmail.com">victor.romanov.inbox@gmail.com</a></div></footer>
+<script type="text/plain" id="ex-1">Predmet javne nabavke: nabavka kancelarijskog materijala (primer, izmišljen tekst).
+Javna nabavka je oblikovana u 3 partije. Kriterijum za dodelu ugovora je najniža ponuđena cena.
+Rok isporuke je 15 kalendarskih dana od dana zaključenja ugovora. Mesto isporuke: magacin naručioca, Beograd.
+Rok plaćanja je 45 dana od dana prijema ispravnog računa. Avansno plaćanje nije dozvoljeno.
+Ponuđač je dužan da dostavi bankarsku garanciju za ozbiljnost ponude u iznosu od 3% vrednosti ponude bez PDV.
+Izabrani ponuđač dostavlja menicu za dobro izvršenje posla u visini od 10% vrednosti ugovora.</script>
+<script type="text/plain" id="ex-2">Предмет јавне набавке: радови на кречењу просторија (пример, измишљен текст).
+Јавна набавка није обликована по партијама.
+Критеријум за доделу уговора је економски најповољнија понуда.
+Рок за извођење радова је 60 радних дана од увођења извођача у посао.
+Место извршења: зграда општине Пример.
+Аванс се плаћа у износу од 20% вредности уговора. Рок плаћања је 30 дана од дана испостављања привремене ситуације.
+Банкарска гаранција за повраћај аванса у износу од 20% вредности аванса.
+Меница за отклањање недостатака у гарантном року у висини од 5% вредности уговора.</script>
+<script type="text/plain" id="ex-3">Opis nabavke (primer, izmišljen tekst): isporuka računarske opreme.
+Nabavka je podeljena na 2 partije: Partija 1 – računari, Partija 2 – monitori.
+Kriterijum: najniža ponuđena cena. Rok isporuke 5 nedelja od potpisivanja ugovora.
+Bez avansa. Plaćanje se vrši u roku od 30 dana od prijema fakture.
+Garancija za ozbiljnost ponude: 1.500.000,00 dinara, u formi menice.</script>
+<script type="application/json" id="tt-static">{"extractor_version": 1, "terms": [{"field": "payment_days", "value": {"amount": 45, "unit": "days", "day_type": null}, "quote": "Rok plaćanja je 45 dana", "offset": 290}, {"field": "advance_percent", "value": {"percent": 0.0}, "quote": "Avansno plaćanje nije dozvoljeno", "offset": 348}, {"field": "delivery_term", "value": {"amount": 15, "unit": "days", "day_type": "calendar"}, "quote": "Rok isporuke je 15 kalendarskih dana", "offset": 180}, {"field": "criterion", "value": {"kind": "lowest_price"}, "quote": "Kriterijum za dodelu ugovora je najniža ponuđena cena", "offset": 125}, {"field": "guarantee_bid", "value": {"kind": "bid", "forms": ["bank_guarantee"], "percent": 3.0}, "quote": "bankarsku garanciju za ozbiljnost ponude u iznosu od 3%", "offset": 410}, {"field": "guarantee_performance", "value": {"kind": "performance", "forms": ["menica"], "percent": 10.0}, "quote": "menicu za dobro izvršenje posla u visini od 10%", "offset": 519}, {"field": "lots", "value": {"split": true, "count": 3}, "quote": "oblikovana u 3 partije", "offset": 101}, {"field": "delivery_place", "value": {"text": "magacin naručioca, Beograd"}, "quote": "Mesto isporuke: magacin naručioca, Beograd", "offset": 246}]}</script>
+<script type="module" src="assets/try-terms.js"></script>
+</body>
+</html>
