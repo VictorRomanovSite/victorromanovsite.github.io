@@ -273,7 +273,7 @@ const cap={all:'Tender data, AI requests, notifications, user requests, payments
  ai:'AI requests: card translation and specification analysis on button. Every model call is checked against the plan limit before it starts and recorded after it ends.',
  note:'Notifications: only matched tenders go to Telegram and email, with no duplicates and no losses. If a channel breaks, the service reports it through another channel and shows a banner in the cabinet.',
  user:'User requests: the browser and Telegram commands come through Caddy to the web cabinet and the bot. The bot and the API work under a restricted database role, so row-level security guards every query.',
- pay:'Payments: a provider-neutral gateway with Paddle and Stripe connectors. Checkout and signed webhooks update the plan of the account.',
+ pay:'Payments: a provider-neutral gateway with Paddle and Stripe connectors. Checkout and signed webhooks are integrated and ready to switch on.',
  ops:'Operations: the main branch deploys with one command and a check after each deploy. A daily flow report and service alerts go to a separate Telegram bot. Regular database backups and a disaster recovery plan. No personal data in the logs.'};
 for(const [f,ids] of Object.entries(seq)){ids.forEach((id,i)=>{for(let k=0;k<2;k++){
   const p=svg.getElementById(id),len=p.getTotalLength(),dur=Math.max(1.2,len/90);
@@ -353,7 +353,7 @@ Agent workflow: <a href="https://github.com/TnSrb1/agent-ops" target="_blank" re
 As of November 2026 it has processed 90,000+ tenders and delivered 30,000+ notifications.<br>
 The code base has 3,800+ commits since May 2026.<br>
 Plans: Free, Pro at 29 euro per month, Business at 79 euro per month, and Enterprise on request.<br>
-Billing sits behind a provider-neutral payment gateway with Paddle and Stripe connectors. Subscription checkout, signed webhooks, renewal and expiry emails are in the code.<br>
+Billing sits behind a provider-neutral payment gateway with Paddle and Stripe connectors. Subscription checkout, signed webhooks, renewal and expiry emails are integrated and ready to switch on.<br>
 Each plan sets AI limits, for example deep document analyses: 10 on Pro and 50 on Business. The limit is checked before the model call and recorded after it.</p>
 
 <h3>In development</h3>
