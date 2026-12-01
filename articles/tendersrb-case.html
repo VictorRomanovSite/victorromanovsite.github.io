@@ -89,7 +89,7 @@
   "headline": "TenderSRB Case Study: an AI Service That Reads Public Tenders",
   "description": "Case study of TenderSRB, a working multi-tenant AI SaaS that monitors public procurement in Serbia and the Western Balkans, reads tender documents with AI and delivers only relevant tenders.",
   "datePublished": "2026-09-29",
-  "dateModified": "2026-09-29",
+  "dateModified": "2026-11-28",
   "author": {"@type": "Person", "name": "Victor Romanov", "url": "https://victorromanovsite.github.io/"},
   "mainEntityOfPage": "https://victorromanovsite.github.io/articles/tendersrb-case.html",
   "inLanguage": "en",
@@ -102,17 +102,17 @@
 <header><div class="wrap">
   <div class="eyebrow">Case study</div>
   <h1>TenderSRB: an AI Service That Reads Public Tenders</h1>
-  <div class="meta">Victor Romanov &middot; AI Solutions Architect and Founder &middot; Working product in open beta &middot; Figures on 29 November 2026 &middot; <a href="https://nab.rs">nab.rs</a></div>
+  <div class="meta">Victor Romanov &middot; AI Solutions Architect and Founder &middot; Working product in open beta &middot; Figures as of November 2026 &middot; <a href="https://nab.rs">nab.rs</a></div>
   <div class="facts">
     <div class="fact"><b>90,000+</b><span>tenders processed</span></div>
     <div class="fact"><b>30,000+</b><span>notifications delivered</span></div>
-    <div class="fact"><b>12,000+</b><span>automated tests</span></div>
-    <div class="fact"><b>34</b><span>architecture decision records</span></div>
+    <div class="fact"><b>15,000+</b><span>automated tests</span></div>
+    <div class="fact"><b>34+</b><span>architecture decision records</span></div>
   </div>
 </div></header>
 <main class="wrap">
 <article>
-<aside class="kf"><h2>Key facts</h2><ul><li><b>Product:</b> a working multi-tenant AI SaaS that monitors public tenders in Serbia and the Western Balkans, built with AI and running on AI agents.</li><li><b>Scale on 29 November 2026:</b> 90,000+ tenders processed and 30,000+ notifications delivered from 7 live data sources.</li><li><b>Delivery:</b> Telegram, email and a web dashboard. With one button, the Claude API reads the tender documents.</li><li><b>My role:</b> founder and architect. I set the boundaries, give tasks to people and AI agents and accept the result.</li></ul></aside>
+<aside class="kf"><h2>Key facts</h2><ul><li><b>Product:</b> a working multi-tenant AI SaaS that monitors public tenders in Serbia and the Western Balkans, built with AI and running on AI agents.</li><li><b>Scale as of November 2026:</b> 90,000+ tenders processed and 30,000+ notifications delivered from 8+ live data sources.</li><li><b>Delivery:</b> Telegram, email and a web dashboard. With one button, the Claude API reads the tender documents.</li><li><b>My role:</b> founder and architect. I set the boundaries, give tasks to people and AI agents and accept the result.</li></ul></aside>
 
 <h2>The task</h2>
 <p class="blk">A supplier who bids on public tenders has to watch the state procurement portal every day.<br>
@@ -193,8 +193,8 @@ A tender manager can spend hours on search and still miss the right contract.</p
   <text x="100" y="278" font-size="15" font-weight="700" fill="#eef2fb">Claude API</text><text x="100" y="300">cheaper model</text><text x="100" y="320">stronger model</text>
   <rect x="1020" y="250" width="160" height="130" rx="12" fill="#1a2440" stroke="#8fa3c9" stroke-width="2"/>
   <text x="1100" y="280" font-size="15" font-weight="700" fill="#eef2fb">Subscriber</text><text x="1100" y="306">Telegram app</text><text x="1100" y="328">email inbox</text><text x="1100" y="350">web browser</text>
-  <rect x="1020" y="470" width="160" height="80" rx="12" fill="#1a2440" stroke="#8fa3c9" stroke-width="2" stroke-dasharray="6 4"/>
-  <text x="1100" y="498" font-size="15" font-weight="700" fill="#eef2fb">Stripe</text><text x="1100" y="520">checkout</text><text x="1100" y="539" font-size="12">waits for activation</text>
+  <rect x="1020" y="470" width="160" height="80" rx="12" fill="#1a2440" stroke="#8fa3c9" stroke-width="2"/>
+  <text x="1100" y="498" font-size="15" font-weight="700" fill="#eef2fb">Paddle · Stripe</text><text x="1100" y="520">checkout</text><text x="1100" y="539" font-size="12">payment gateway</text>
   <rect x="230" y="660" width="150" height="70" rx="12" fill="#1a2440" stroke="#8fa3c9" stroke-width="2"/>
   <text x="305" y="688" font-size="15" font-weight="700" fill="#eef2fb">GitHub main</text><text x="305" y="710">tests, AI review</text>
   <rect x="700" y="660" width="150" height="70" rx="12" fill="#1a2440" stroke="#8fa3c9" stroke-width="2"/>
@@ -273,7 +273,7 @@ const cap={all:'Tender data, AI requests, notifications, user requests, payments
  ai:'AI requests: card translation and specification analysis on button. Every model call is checked against the plan limit before it starts and recorded after it ends.',
  note:'Notifications: only matched tenders go to Telegram and email, with no duplicates and no losses. If a channel breaks, the service reports it through another channel and shows a banner in the cabinet.',
  user:'User requests: the browser and Telegram commands come through Caddy to the web cabinet and the bot. The bot and the API work under a restricted database role, so row-level security guards every query.',
- pay:'Payments: Stripe checkout and webhook are built. They wait for activation.',
+ pay:'Payments: a provider-neutral gateway with Paddle and Stripe connectors. Checkout and signed webhooks are integrated and ready to switch on.',
  ops:'Operations: the main branch deploys with one command and a check after each deploy. A daily flow report and service alerts go to a separate Telegram bot. Regular database backups and a disaster recovery plan. No personal data in the logs.'};
 for(const [f,ids] of Object.entries(seq)){ids.forEach((id,i)=>{for(let k=0;k<2;k++){
   const p=svg.getElementById(id),len=p.getTotalLength(),dur=Math.max(1.2,len/90);
@@ -333,7 +333,7 @@ The coordinator runs the quality gate again and checks the live site after relea
 Every change passes the linter, the formatter and the full test suite with a coverage threshold.<br>
 Every new test must fail when its fix is removed.<br>
 High risk changes go only through me: database migrations, deployment, sign in and billing.<br>
-800+ pull requests were merged this way between 2 May and 29 November 2026.<br>
+1,200+ pull requests were merged this way between 2 May and November 2026.<br>
 The service runs on a VPS in Europe, deploys from the main branch with one command and is checked after every deploy.</p>
 
 <h3>Three incidents that changed the rules</h3>
@@ -350,11 +350,11 @@ Agent workflow: <a href="https://github.com/TnSrb1/agent-ops" target="_blank" re
 
 <h2>Status</h2>
 <p class="blk">The platform works on real data in open beta, free during the beta.<br>
-By 29 November 2026 it has processed 90,000+ tenders and delivered 30,000+ notifications.<br>
-The code base has 1,329 commits since May 2026.<br>
+As of November 2026 it has processed 90,000+ tenders and delivered 30,000+ notifications.<br>
+The code base has 3,800+ commits since May 2026.<br>
 Plans: Free, Pro at 29 euro per month, Business at 79 euro per month, and Enterprise on request.<br>
-Stripe payments are built in the code: subscription checkout, webhooks, renewal and expiry emails.<br>
-They will go live when the company details are ready.</p>
+Billing sits behind a provider-neutral payment gateway with Paddle and Stripe connectors. Subscription checkout, signed webhooks, renewal and expiry emails are integrated and ready to switch on.<br>
+Each plan sets AI limits, for example deep document analyses: 10 on Pro and 50 on Business. The limit is checked before the model call and recorded after it.</p>
 
 <h3>In development</h3>
 <ul class="pts">

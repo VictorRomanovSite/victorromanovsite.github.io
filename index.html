@@ -389,18 +389,22 @@
       <div class="card featured">
         <span class="badge fe">Featured</span>
         <h3>TenderSRB: AI SaaS for public-procurement monitoring</h3>
-        <div class="role">AI Solutions Architect and Founder<span class="badge">Live · open beta</span></div>
+        <div class="role">AI Solutions Architect and Founder<span class="badge">Live · open beta</span> <a href="https://nab.rs">nab.rs</a></div>
         <p class="sum">A working multi-tenant platform, built with AI and running on AI agents, that monitors public tenders in Serbia and the Western Balkans and surfaces the relevant ones automatically.</p>
-        <div class="kpis"><span class="kpi">Claude API</span><span class="kpi">PostgreSQL 16</span><span class="kpi">34 ADRs</span><span class="kpi">12,000+ tests</span></div>
+        <div class="kpis"><span class="kpi">Claude API</span><span class="kpi">PostgreSQL 16</span><span class="kpi">34+ ADRs</span><span class="kpi">15,000+ tests</span></div>
         <details><summary>Details</summary><ul>
           <li>Live in open beta, free during the beta.</li>
-          <li>As of 29 November 2026: 90,000+ tenders processed, 30,000+ notifications delivered, 7 live data sources.</li>
+          <li>As of November 2026: 90,000+ tenders processed, 30,000+ notifications delivered, 8+ live data sources.</li>
+          <li>Western Balkans coverage: adapters for national portals in Serbia, Bosnia and Herzegovina, Montenegro, North Macedonia and Kosovo, plus EU notices for Bosnia, Montenegro, North Macedonia and Serbia. Each source has its own on/off switch.</li>
           <li>LLM pipeline (Claude API) reads the tender documents on request and writes structured summaries; AI also translates tender cards.</li>
-          <li>Tender matching by CPV code, region, budget, deadline and keywords on PostgreSQL 16; semantic matching on pgvector is the next step. Delivery via a Telegram bot, email and a web cabinet.</li>
-          <li>CI/CD with automated AI code review; 34 ADRs and 12,000+ automated tests (29 November 2026).</li>
+          <li>Tender matching by CPV code, region, budget, deadline and keywords on PostgreSQL 16; the pgvector fields and the similarity index are already in the production schema, and computing the vectors to switch semantic matching on is the next step. Delivery via a Telegram bot, email and a web cabinet.</li>
+          <li>CI/CD with automated AI code review; 34+ ADRs and 15,000+ automated tests (November 2026).</li>
+          <li>Payments: a provider-neutral payment gateway with Paddle and Stripe connectors and signed webhooks. Plans Free, Pro, Business and Enterprise, with AI limits per plan checked before every model call and recorded after it.</li>
+          <li>MCP server for AI assistants (nab.rs/ai-asistenti): four read-only tools, search tenders, a tender card, my matches and a buyer's history.</li>
+          <li>In progress: a pilot of a small local LLM on the tender terms and an OCR pilot on CPU for scanned documents. No results yet.</li>
           <li>Second system: six tender bots on cloud infrastructure: monitoring of four procurement platforms, a combined digest, AI analysis of technical specifications and automated supplier requests.</li>
           <li>Architect and delivery lead across product, architecture, delivery and QA: I set the boundaries, assign tasks to people and AI agents, accept the result and own the assembly into a product.</li>
-        </ul><div class="stack"><b>Architecture:</b> FastAPI · PostgreSQL 16 / pgvector · Docker · Ubuntu 24.04 VPS · CI/CD with AI review · LLM (Claude API) · Telegram bot · email</div></details>
+        </ul><div class="stack"><b>Architecture:</b> FastAPI · PostgreSQL 16 / pgvector · Redis 7 · aiogram 3 · Jinja2 + HTMX · Docker Compose · Caddy · Ubuntu 24.04 VPS · CI/CD with AI review · LLM (Claude API) · Telegram bot · email</div></details>
         <a class="more" href="articles/tendersrb-case.html">Read the case study &rarr;</a>
         <a class="more" href="https://github.com/TnSrb1/nabrs" target="_blank" rel="noopener">Public code on GitHub &rarr;</a>
       </div>
@@ -408,17 +412,23 @@
       <div class="card">
         <h3>agent-ops: open source kit for agentic delivery</h3>
         <div class="role">How TenderSRB is built<span class="badge">MIT · public</span></div>
-        <p class="sum">The way TenderSRB is built, published as a small MIT licensed kit. A coordinator agent briefs worker agents and does not accept a result until it runs the checks again.</p>
-        <div class="kpis"><span class="kpi">800+ merged PRs</span><span class="kpi">Claude Code</span><span class="kpi">Hooks and gate</span><span class="kpi">MIT</span></div>
+        <p class="sum">The way <a href="https://nab.rs">TenderSRB</a> is built, published as a small MIT licensed kit. A coordinator agent briefs worker agents and does not accept a result until it runs the checks again.</p>
+        <div class="kpis"><span class="kpi">1,200+ merged PRs</span><span class="kpi">Claude Code</span><span class="kpi">Hooks and gate</span><span class="kpi">MIT</span></div>
         <details><summary>Details</summary><ul>
           <li>A coordinator agent checks the value of a task and writes a short brief.</li>
           <li>A worker agent writes the code and the tests in its own branch and opens a draft pull request.</li>
           <li>Nothing is merged until the coordinator runs the checks again and verifies the live system.</li>
           <li>I own the decisions, the budget and production data. High risk changes are merged only by me.</li>
           <li>Each rule in the kit comes from a real incident. Eight of them are described in the repository.</li>
-          <li>800+ merged pull requests between 2 May and 29 November 2026.</li>
+          <li>1,200+ merged pull requests between 2 May and November 2026.</li>
+          <li>Review by three independent agents, each with a clean context: the brief, the previous behaviour, the project standards. Each review ends with one counted line, <code>VERDICT: OK</code> or <code>VERDICT: BLOCKER n</code>, so the share of PRs with a blocker is measured from data and not guessed.</li>
+          <li>Acceptance train: one full gate runs on a batch of approved PRs instead of three or four gates per PR.</li>
+          <li>A commercial version exists, with extra tools for teams that run many agents at once. Details on request.</li>
         </ul><div class="stack"><b>Contents:</b> worker launcher · two hooks · three skills · four short essays · tests</div></details>
+        <a class="more" href="https://tnsrb1.github.io/agent-ops/" target="_blank" rel="noopener">agent-ops site &rarr;</a>
+        <a class="more" href="https://github.com/TnSrb1/agent-ops#readme" target="_blank" rel="noopener">README on GitHub &rarr;</a>
         <a class="more" href="https://github.com/TnSrb1/agent-ops" target="_blank" rel="noopener">See the code on GitHub &rarr;</a>
+        <a class="more" href="articles/agentic-delivery.html">How I run AI workers in production &rarr;</a>
       </div>
 
       <div class="card">
@@ -508,7 +518,7 @@
     <h2><span class="num">02</span>Career</h2>
     <div class="h2sub">From systems engineer to C-level, at scale</div>
     <div class="roles collapsed" id="roles"><!--v10-->
-      <div class="role"><div class="rh"><span class="pos">AI Solutions Architect and Founder</span><span class="org">TenderSRB (AI SaaS, nab.rs)</span><span class="when">2024-Present</span></div><ul><li><b>Product:</b> a working multi-tenant AI SaaS that monitors public tenders in Serbia and the Western Balkans, built with AI and running on AI agents. Live in open beta, free during the beta.</li><li><b>Matching and delivery:</b> every new tender is checked against each company profile. Matches go to Telegram, email and a web dashboard.</li><li><b>AI:</b> with one button, the Claude API reads the tender documents and lists the requirements, risks and deadlines.</li><li><b>Scale (29 November 2026):</b> 90,000+ tenders processed, 30,000+ notifications delivered, 800+ merged pull requests, 34 architecture decision records.</li><li><b>Code:</b> <a href="https://github.com/TnSrb1/nabrs" target="_blank" rel="noopener">public snapshot</a> and <a href="https://github.com/TnSrb1/agent-ops" target="_blank" rel="noopener">agent workflow kit</a> on GitHub.</li><li><b>Role:</b> I set the boundaries, give tasks to people and AI agents, accept the result and assemble it into the product.</li></ul></div>
+      <div class="role"><div class="rh"><span class="pos">AI Solutions Architect and Founder</span><span class="org">TenderSRB (AI SaaS, nab.rs)</span><span class="when">2024-Present</span></div><ul><li><b>Product:</b> a working multi-tenant AI SaaS that monitors public tenders in Serbia and the Western Balkans, built with AI and running on AI agents. Live in open beta, free during the beta.</li><li><b>Matching and delivery:</b> every new tender is checked against each company profile. Matches go to Telegram, email and a web dashboard.</li><li><b>AI:</b> with one button, the Claude API reads the tender documents and lists the requirements, risks and deadlines.</li><li><b>Scale (November 2026):</b> 90,000+ tenders processed, 30,000+ notifications delivered, 1,200+ merged pull requests, 34+ architecture decision records.</li><li><b>Code:</b> <a href="https://github.com/TnSrb1/nabrs" target="_blank" rel="noopener">public snapshot</a> and <a href="https://github.com/TnSrb1/agent-ops" target="_blank" rel="noopener">agent workflow kit</a> on GitHub.</li><li><b>Role:</b> I set the boundaries, give tasks to people and AI agents, accept the result and assemble it into the product.</li></ul></div>
       <div class="role"><div class="rh"><span class="pos">Presales Solutions Architect and Founder · Delivery Lead</span><span class="org">IT integration consultancy (own company)</span><span class="when">2013-Present</span></div><ul><li><b>Portfolio:</b> 93 projects confirmed by contracts and acceptance acts, 66 counterparties, peak annual turnover over $2.4M.</li><li><b>Flagship:</b> two-site architecture for critical IT infrastructure. Ten sites scored against nine weighted criteria, 132 units surveyed, 47 relocated. Cutover over a dark-fibre metro cluster inside a 30-minute downtime window, with the disaster recovery plan tested.</li><li><b>Facility layer:</b> UPS with bypass, ATS, generator tie-in, earthing, load calculations, in-row cooling with cold-aisle containment, commissioning and handover.</li><li><b>Presales:</b> technical proposals, tender documentation and deal costing before the bid. Independent expert review of competing proposals.</li><li><b>Security systems:</b> CCTV, access control, fire alarm and seamless WiFi for industrial sites, residential complexes and office buildings. Lead a delivery team.</li></ul></div>
       <div class="role"><div class="rh"><span class="pos">Deputy General Director</span><span class="org">National telecom / IT services group</span><span class="when">2012-2013</span></div><ul><li><b>Presales:</b> technical and commercial proposals and public-tender documentation for regional clients.</li><li><b>Solution design:</b> a utility-billing system for dozens of regions, reporting to the General Director.</li></ul></div>
       <div class="role"><div class="rh"><span class="pos">IT Director</span><span class="org">Large municipal IT operator</span><span class="when">2011-2012</span></div><ul><li><b>Scale:</b> a city-scale billing platform covering about 80% of a major capital's housing stock, 4M+ customer accounts.</li><li><b>Delivery:</b> data-center relocation, disaster-recovery rebuild, new data warehouse, 24/7 service desk.</li></ul></div>
@@ -586,6 +596,10 @@
       <a class="art" href="articles/tendersrb-case.html">
         <svg viewBox="0 0 150 100" aria-hidden="true"><g fill="none" stroke-width="2.5"><rect x="12" y="38" width="28" height="24" rx="5" stroke="#8fa3c9"/><rect x="61" y="38" width="28" height="24" rx="5" stroke="#74d3c4"/><rect x="110" y="38" width="28" height="24" rx="5" stroke="#38e1ff"/><path d="M42 50h15M91 50h15" stroke="#34e39b"/><path d="M75 36V20h-30" stroke="#b18cff"/></g><circle cx="50" cy="50" r="3" fill="#34e39b"/><circle cx="99" cy="50" r="3" fill="#38e1ff"/><text x="75" y="86" fill="#9db0d2" font-size="10" text-anchor="middle" font-family="Segoe UI,Arial">portal · AI · client</text></svg>
         <div><h3>TenderSRB: an AI Service That Reads Public Tenders</h3><div class="d">29 September 2026 · Case study</div><p>What the client gets, the architecture with animated data flows, five key decisions and how two AI agents build the product under my control.</p></div>
+      </a>
+      <a class="art" href="articles/agentic-delivery.html">
+        <svg viewBox="0 0 150 100" aria-hidden="true"><g fill="none" stroke-width="2.5"><rect x="10" y="38" width="26" height="24" rx="5" stroke="#8fa3c9"/><rect x="62" y="38" width="26" height="24" rx="5" stroke="#74d3c4"/><rect x="114" y="38" width="26" height="24" rx="5" stroke="#38e1ff"/><path d="M38 50h22M90 50h22" stroke="#34e39b"/><path d="M75 36v-16M62 24h26" stroke="#b18cff"/></g><text x="75" y="86" fill="#9db0d2" font-size="10" text-anchor="middle" font-family="Segoe UI,Arial">brief · 3 reviewers · train</text></svg>
+        <div><h3>How I Run AI Workers in Production</h3><div class="d">28 November 2026 · Case study</div><p>A coordinator agent, worker agents, three independent reviewers and a merge train. The rules that came from real incidents.</p></div>
       </a>
       <a class="art" href="articles/two-feeds-one-source.html">
         <svg viewBox="0 0 150 100" aria-hidden="true"><rect x="55" y="12" width="40" height="18" rx="4" fill="none" stroke="#ff606e" stroke-width="2.5"/><path d="M65 30v18M85 30v18" stroke="#34e39b" stroke-width="3"/><rect x="45" y="50" width="60" height="18" rx="4" fill="none" stroke="#fff" stroke-width="2"/><circle cx="120" cy="59" r="10" fill="none" stroke="#ffb454" stroke-width="2.5"/><path d="M110 59h-5" stroke="#ffb454" stroke-width="2.5"/><text x="75" y="88" fill="#9db0d2" font-size="10" text-anchor="middle" font-family="Segoe UI,Arial">2 feeds · 1 source</text></svg>
