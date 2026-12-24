@@ -13,7 +13,7 @@ This folder holds the sources behind two parts of the package:
 
 | Path | What it is |
 |---|---|
-| `3D/viewer/viewer.js` | three.js viewer: guided tour, nine systems, room walk-in, stages (factory, road, rail, convoy, crane lift, site), search, sections, measuring. |
+| `3D/viewer/viewer.js` | three.js viewer: guided tour, nine systems, room walk-in, stages (factory, road, rail, convoy, crane lift, site with the split of supply and Customer scope, inside the MDC), search, sections, measuring. |
 | `3D/viewer/page_template.html` | Page template: side panel and styles; takes the scene JSON and the viewer bundle. |
 | `3D/build/build_page.py` | Builds the single-file page `MDC-400-AR_3D_Model.html` (works offline). |
 | `3D/build/export_glb.mjs` | Exports the scene to GLB (glTF 2.0). |
