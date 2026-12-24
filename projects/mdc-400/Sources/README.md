@@ -13,15 +13,12 @@ This folder holds the sources behind two parts of the package:
 
 | Path | What it is |
 |---|---|
-| `3D/model/mc_model.py` | Geometry model: rooms, doors, equipment, cable trays and routes, raised floor, lighting, CCTV cameras, outdoor condensers. Units: metres. |
-| `3D/model/zones.py` | Service zones of the UPS, battery and boards, door swing zones, escape routes, with an overlap check. |
-| `3D/model/scene.py` | Builds the 3D scene from the model: every object with its kind, layer, code and description. Writes `scene.json`. |
-| `3D/viewer/viewer.js` | three.js viewer: stages (factory, road, rail, convoy, crane lift, site), views, layers, sections, measuring, labels without overlaps. |
+| `3D/viewer/viewer.js` | three.js viewer: guided tour, nine systems, room walk-in, stages (factory, road, rail, convoy, crane lift, site), search, sections, measuring. |
 | `3D/viewer/page_template.html` | Page template: side panel and styles; takes the scene JSON and the viewer bundle. |
 | `3D/build/build_page.py` | Builds the single-file page `MDC-400-AR_3D_Model.html` (works offline). |
 | `3D/build/export_glb.mjs` | Exports the scene to GLB (glTF 2.0). |
 | `3D/build/package.json` | Node dependencies: three 0.187.0, esbuild 0.28.2. |
-| `3D/data/scene.json` | Scene data: names, codes and boxes of all objects. |
+| `3D/data/scene.json` | Scene data of revision 10: names, codes and boxes of all objects, tray and refrigerant routes. The geometry source of the viewer. |
 | `3D/data/MDC-400_3D_scene.glb` | The scene as GLB, assembled on the site. |
 | `Books_DOCX/` | Books 0–10 of the album, the project composition and the cover letter, in DOCX. |
 
@@ -33,11 +30,13 @@ The books keep the references to ToR clauses.
 
 ## Scene data
 
-`scene.json` has three parts:
+`scene.json` has five parts:
 
 - dimensions: `L`, `B`, `W`, `NM`, `H`, `ZF`, `ZT`, `ZC` (module length and width, MDC width, number of modules, module height, floor levels);
 - `objs`: objects of the MDC and of the project site;
-- `cust`: objects provided by the Customer.
+- `cust`: objects provided by the Customer;
+- `TR`: cable tray routes;
+- `BLK`: refrigerant routes of the air conditioners AC01–AC14.
 
 Fields of an object:
 
@@ -45,7 +44,7 @@ Fields of an object:
 |---|---|
 | `m` | Module 1…5; 0 = project object on the site (condensers, DGS, porch). |
 | `k` | Kind: `rack`, `inrow`, `ups`, `board`, `bat`, `gas`, `tray`, `lum`, `cam`, `wall`, `door` and others. |
-| `layer` | Viewer layer: `frame`, `walls`, `racks`, `cool`, `equip`, `trays`, `light`, `cctv`, `svc`, `outdoor` and others. |
+| `layer` | Viewer layer: `frame`, `walls`, `racks`, `cool`, `equip`, `trays`, `light`, `cctv`, `svc`, `vent`, `fire`, `entry`, `outdoor` and others. |
 | `id` | Object code as on the drawings: `A01`, `AC01`, `UPS-A`, `MDB-1`, `PT-A0`, `CCTV-01`. |
 | `sys` | Tray system: `power`, `opt` (SCS fibre), `low` (SCS copper and low-voltage). |
 | `lab` | Description shown in the viewer. |
@@ -63,33 +62,20 @@ The detailed view with stages is the HTML viewer.
 
 ## Build
 
-Requirements: Python 3.10 or newer (standard library only), Node.js 18 or newer.
+Requirements: Python 3.10 or newer, Node.js 18 or newer.
 
 ```
-cd 3D/model
-python3 scene.py ../data/scene.json
-cd ../build
+cd 3D/build
 npm install
 python3 build_page.py
 node export_glb.mjs ../data/scene.json ../data/MDC-400_3D_scene.glb
 ```
 
-Checks without building:
-
-```
-cd 3D/model
-python3 mc_model.py
-python3 zones.py
-```
-
-`mc_model.py` prints rooms, trays, crossings and line lengths.
-`zones.py` prints the overlap check; overlaps must be 0.
-
 ## Verification
 
-`scene.py` produces a scene equal to the scene of the published 3D model:
+The scene data equal the scene of the published 3D model:
 https://victorromanovsite.github.io/projects/mdc-400/3D/MDC-400-AR_3D_Model.html
-The page built by `build_page.py` equals the published page in its HTML, scene data and viewer code.
+The page built by `build_page.py` equals the published page, except for the two site links in the side panel.
 
 ## License
 

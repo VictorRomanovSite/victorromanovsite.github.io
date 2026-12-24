@@ -15,7 +15,7 @@ const { L, B, W } = S;
 // model axes (x east, y north, z up) -> glTF (y up, north = -Z); origin at the MDC centre
 const P = (x, y, z) => new THREE.Vector3(x - L / 2, z, W / 2 - y);
 const COL = { frame: 0x5b6573, floor: 0x8a8f96, raised: 0xb9c2cc, walls: 0xd7dde3, racks: 0x2b3440, cool: 0x2d8b8b, equip: 0x46607a, svc: 0x58b368,
-  trays: 0x9aa3ad, light: 0xf2e6a0, cctv: 0x1a2332, outdoor: 0x6d7b8a, closure: 0x2d8b8b, cust: 0xe67e22 };
+  trays: 0x9aa3ad, vent: 0x5b4fb0, fire: 0xc2477f, entry: 0xd35400, roof: 0xb7c3cb, light: 0xf2e6a0, cctv: 0x1a2332, outdoor: 0x6d7b8a, closure: 0x2d8b8b, cust: 0xe67e22 };
 const SYS = { power: 0x8c949c, opt: 0xe8c33a, low: 0x7fc4e8 };
 const mats = new Map();
 const mat = (c, op = 1) => { const k = c + ':' + op; if (!mats.has(k)) mats.set(k, new THREE.MeshStandardMaterial({ color: c, transparent: op < 1, opacity: op, metalness: 0.1, roughness: 0.8 })); return mats.get(k); };
