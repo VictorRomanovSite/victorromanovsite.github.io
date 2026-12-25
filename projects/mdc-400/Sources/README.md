@@ -13,12 +13,12 @@ This folder holds the sources behind two parts of the package:
 
 | Path | What it is |
 |---|---|
-| `3D/viewer/viewer.js` | three.js viewer: guided tour, nine systems, room walk-in, stages (factory, road, rail, convoy, crane lift, site with the split of supply and Customer scope, inside the MDC), search, sections, measuring. |
+| `3D/viewer/viewer.js` | three.js viewer: guided tour, nine systems, room walk-in, stages (factory, road, rail, convoy, crane lift, site with the split of supply and Customer scope, inside the MDC), free walk, delivery path of each item, scenarios “Loss of an incomer” and “Fire”, search, sections, measuring. |
 | `3D/viewer/page_template.html` | Page template: side panel and styles; takes the scene JSON and the viewer bundle. |
 | `3D/build/build_page.py` | Builds the single-file page `MDC-400-AR_3D_Model.html` (works offline). |
 | `3D/build/export_glb.mjs` | Exports the scene to GLB (glTF 2.0). |
 | `3D/build/package.json` | Node dependencies: three 0.187.0, esbuild 0.28.2. |
-| `3D/data/scene.json` | Scene data of revision 10: names, codes and boxes of all objects, tray and refrigerant routes. The geometry source of the viewer. |
+| `3D/data/scene.json` | Scene data of revision 13: names, codes and boxes of all objects, tray and refrigerant routes, delivery paths of the equipment. The geometry source of the viewer. |
 | `3D/data/MDC-400_3D_scene.glb` | The scene as GLB, assembled on the site. |
 | `Books_DOCX/` | Books 0–10 of the album, the project composition and the cover letter, in DOCX. |
 
@@ -30,13 +30,15 @@ The books keep the references to ToR clauses.
 
 ## Scene data
 
-`scene.json` has five parts:
+`scene.json` has seven parts:
 
 - dimensions: `L`, `B`, `W`, `NM`, `H`, `ZF`, `ZT`, `ZC` (module length and width, MDC width, number of modules, module height, floor levels);
 - `objs`: objects of the MDC and of the project site;
 - `cust`: objects provided by the Customer;
 - `TR`: cable tray routes;
-- `BLK`: refrigerant routes of the air conditioners AC01–AC14.
+- `BLK`: refrigerant routes of the air conditioners AC01–AC14;
+- `routes`: delivery path of each item from its place to the porch (points in centimetres and the rotation angle) and the smallest clearance per side;
+- `doors`: closed and open positions of the doors.
 
 Fields of an object:
 
